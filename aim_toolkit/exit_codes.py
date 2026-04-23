@@ -1,0 +1,26 @@
+from __future__ import annotations
+
+from enum import IntEnum
+
+
+class ExitCode(IntEnum):
+    SUCCESS = 0
+    GENERIC_ERROR = 1
+    BAD_ARGS = 2
+    NOT_IN_GIT = 3
+    MISSING_FILE = 4
+    MISSING_API_KEY = 5
+    VALIDATION_GAPS = 10
+    MERGE_GATE_UNCOMMITTED = 11
+    MERGE_GATE_NO_APPROVAL = 12
+    MERGE_GATE_TESTS_FAILED = 13
+    MERGE_GATE_CONFLICTS = 14
+    POST_MERGE_TESTS_FAILED = 15
+    API_ERROR = 20
+    API_AUTH_ERROR = 21
+    API_RATE_LIMIT = 22
+    GIT_ERROR = 30
+    WORKTREE_EXISTS = 40
+    WORKTREE_MISSING = 41
+    TEST_RUNNER_FAILED = 50
+    SIGINT = 99
