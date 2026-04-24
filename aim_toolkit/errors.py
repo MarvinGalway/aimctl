@@ -6,8 +6,15 @@ from .exit_codes import ExitCode
 class AimError(Exception):
     exit_code: ExitCode = ExitCode.GENERIC_ERROR
 
-    def __init__(self, message: str, *, exit_code: ExitCode | None = None) -> None:
+    def __init__(
+        self,
+        message: str,
+        *,
+        exit_code: ExitCode | None = None,
+        hint: str | None = None,
+    ) -> None:
         super().__init__(message)
+        self.hint = hint
         if exit_code is not None:
             self.exit_code = exit_code
 
@@ -42,3 +49,11 @@ class DeepSeekRateLimitError(DeepSeekApiError):
 
 class GitError(AimError):
     exit_code = ExitCode.GIT_ERROR
+
+
+class WorktreeExistsError(AimError):
+    exit_code = ExitCode.WORKTREE_EXISTS
+
+
+class WorktreeMissingError(AimError):
+    exit_code = ExitCode.WORKTREE_MISSING

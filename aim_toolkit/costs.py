@@ -17,3 +17,19 @@ def append_cost(path: Path, entry: CostEntry) -> None:
     line = json.dumps(asdict(entry), ensure_ascii=False)
     with open(path, "a", encoding="utf-8") as fh:
         fh.write(line + "\n")
+
+
+def read_costs(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    costs: list[dict] = []
+    with open(path, "r", encoding="utf-8") as fh:
+        for line in fh:
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                costs.append(json.loads(stripped))
+            except json.JSONDecodeError:
+                continue
+    return costs
